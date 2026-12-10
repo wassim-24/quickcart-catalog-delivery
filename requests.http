@@ -1,0 +1,17 @@
+### Products
+GET http://localhost:8080/api/products
+
+### Product
+GET http://localhost:8080/api/products/SKU-77
+
+### Runtime configuration
+GET http://localhost:8080/api/about
+
+### Health
+GET http://localhost:8080/actuator/health
+
+### Readiness
+GET http://localhost:8080/actuator/health/readiness
+
+### Liveness
+GET http://localhost:8080/actuator/health/liveness

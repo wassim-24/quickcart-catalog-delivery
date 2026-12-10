@@ -1,0 +1,18 @@
+services:
+  catalog:
+    # TODO 5: use the Dockerfile in this repository to build the service image.
+    build:
+      context: .
+    image: quickcart/catalog-service:lab
+    ports:
+      - "8080:8080"
+    environment:
+      APP_VERSION: compose-lab
+      CATALOG_BANNER: QuickCart Catalogue - container deployment
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
